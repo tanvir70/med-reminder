@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Reminder overlay above other apps -->
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <!-- Exact dose-time alarms (Android 12+). USE_EXACT_ALARM is permitted for
+         alarm/medication apps and never revocable; SCHEDULE_EXACT_ALARM kept as
+         belt-and-braces for OEM quirks. -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <!-- The reminder service loops an alarm sound, hence mediaPlayback type -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+
+    <application
+        android:name=".MedReminderApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_pill"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.MedReminder">
+
+        <activity
+            android:name=".ui.home.MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.setup.FirstRunSetupActivity" android:exported="false" />
+        <activity android:name=".ui.caregiver.CaregiverActivity" android:exported="false" />
+        <activity android:name=".ui.caregiver.MedicineListActivity" android:exported="false" />
+        <activity android:name=".ui.caregiver.AddEditMedicineActivity" android:exported="false" />
+        <activity android:name=".ui.caregiver.AnalyticsActivity" android:exported="false" />
+        <activity android:name=".ui.caregiver.SettingsActivity" android:exported="false" />
+
+        <service
+            android:name=".reminder.ReminderService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
+        <receiver android:name=".alarm.AlarmReceiver" android:exported="false" />
+
+        <!-- BOOT_COMPLETED is a protected system broadcast; exported=true is the
+             conventional declaration and only the OS can send it. -->
+        <receiver android:name=".alarm.BootReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- ScreenUnlockReceiver (ACTION_USER_PRESENT) cannot be manifest-declared
+             on API 26+; it is registered at runtime in MedReminderApp. -->
+    </application>
+</manifest>

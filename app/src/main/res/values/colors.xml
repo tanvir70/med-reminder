@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary">#0B6E4F</color>
+    <color name="white">#FFFFFF</color>
+    <color name="background">#F6F8F7</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+
+    <!-- High-contrast text (>= 4.5:1 on white) -->
+    <color name="text_primary">#1B1B1F</color>
+    <color name="text_muted">#5F6368</color>
+
+    <!-- Status colors (paired with distinct icon shapes, never color alone) -->
+    <color name="green_taken">#1B873F</color>
+    <color name="red_missed">#C62828</color>
+    <color name="amber_pending">#B45309</color>
+    <color name="gray_button">#616161</color>
+
+    <!-- Reminder overlay: full-bleed calm-alert background -->
+    <color name="overlay_background">#FFF3E9</color>
+
+    <!-- Calendar heatmap fills (dark text stays readable on all of these) -->
+    <color name="heat_green">#81C995</color>
+    <color name="heat_yellow">#FDE68A</color>
+    <color name="heat_red">#F4A9A8</color>
+    <color name="heat_gray">#ECEFF1</color>
+</resources>

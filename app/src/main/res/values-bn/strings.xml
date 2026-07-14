@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Mother-facing strings in Bengali; caregiver screens fall back to English. -->
+    <string name="todays_medicines">আজকের ঔষধ</string>
+    <string name="no_medicines">আজ কোনো ঔষধ নেই</string>
+    <string name="medicine_photo_desc">ঔষধের ছবি</string>
+
+    <string name="i_took_it">খেয়েছি ✅</string>
+    <string name="remind_me_later">পরে মনে করিয়ে দাও ⏰</string>
+
+    <string name="status_taken">খাওয়া হয়েছে</string>
+    <string name="status_missed">বাদ পড়েছে</string>
+    <string name="status_pending">বাকি আছে</string>
+    <string name="status_snoozed">পরে খাবে</string>
+    <string name="status_upcoming">সামনে আছে</string>
+
+    <string name="notif_service_title">ঔষধের রিমাইন্ডার চালু আছে</string>
+    <string name="notif_service_text">আজকের ঔষধের সময়ের দিকে খেয়াল রাখা হচ্ছে</string>
+    <string name="notif_alert_title">ঔষধ খাওয়ার সময় হয়েছে</string>
+    <string name="notif_alert_text">দেখতে ট্যাপ করুন</string>
+</resources>

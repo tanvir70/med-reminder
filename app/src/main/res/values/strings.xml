@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MedReminder</string>
+
+    <!-- Mother's home screen -->
+    <string name="todays_medicines">Today\'s Medicines</string>
+    <string name="no_medicines">No medicines scheduled yet</string>
+    <string name="medicine_photo_desc">Photo of the medicine</string>
+
+    <!-- Overlay buttons (plan §5.4) -->
+    <string name="i_took_it">I took it ✅</string>
+    <string name="remind_me_later">Remind me later ⏰</string>
+
+    <!-- Dose status -->
+    <string name="status_taken">Taken</string>
+    <string name="status_missed">Missed</string>
+    <string name="status_pending">Waiting</string>
+    <string name="status_snoozed">Snoozed</string>
+    <string name="status_upcoming">Upcoming</string>
+
+    <!-- Notifications -->
+    <string name="channel_service">Reminder service</string>
+    <string name="channel_alert">Medicine alerts</string>
+    <string name="notif_service_title">Medicine reminders active</string>
+    <string name="notif_service_text">Watching today\'s medicine times</string>
+    <string name="notif_alert_title">Time to take your medicine</string>
+    <string name="notif_alert_text">Tap to open</string>
+
+    <!-- PIN gate -->
+    <string name="enter_pin">Enter caregiver PIN</string>
+    <string name="pin_hint">••••</string>
+    <string name="pin_error">Wrong PIN. Try again.</string>
+    <string name="pin_format_error">PIN must be exactly 4 digits</string>
+    <string name="forgot_pin">Forgot PIN</string>
+    <string name="recovery_prompt">Enter your recovery word</string>
+    <string name="recovery_error">That doesn\'t match the recovery word</string>
+    <string name="recovery_required">Please set a recovery word</string>
+    <string name="new_pin_prompt">Set a new 4-digit PIN</string>
+    <string name="current_pin_prompt">Enter current PIN</string>
+    <string name="pin_set">PIN updated</string>
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+
+    <!-- Caregiver hub -->
+    <string name="caregiver_mode">Caregiver Mode</string>
+    <string name="medicines">Medicines</string>
+    <string name="analytics">Analytics</string>
+    <string name="settings">Settings</string>
+
+    <!-- Add / edit medicine -->
+    <string name="add_medicine">Add Medicine</string>
+    <string name="edit_medicine">Edit Medicine</string>
+    <string name="medicine_name">Medicine name</string>
+    <string name="medicine_name_hint">e.g. Napa</string>
+    <string name="dose_text_label">Dose instruction</string>
+    <string name="dose_text_hint">e.g. 1 tablet after lunch</string>
+    <string name="pick_photo">Choose photo</string>
+    <string name="add_photo">+ Add photo</string>
+    <string name="remove_photo">Remove this photo</string>
+    <string name="times_label">Dose times</string>
+    <string name="add_time">+ Add time</string>
+    <string name="remove_time">Remove this time</string>
+    <string name="snooze_minutes_label">Snooze interval (minutes)</string>
+    <string name="max_snooze_label">Max snoozes before marked missed</string>
+    <string name="save">Save</string>
+    <string name="delete">Delete</string>
+    <string name="confirm_delete_title">Delete medicine?</string>
+    <string name="confirm_delete_msg">%1$s will be removed and its reminders cancelled. Past history is kept.</string>
+    <string name="name_required">Please enter a name</string>
+    <string name="time_required">Please add at least one dose time</string>
+
+    <!-- Analytics -->
+    <string name="today_summary">Today</string>
+    <string name="today_summary_row">%1$s — %2$d/%3$d taken · %4$s</string>
+    <string name="complete">Complete</string>
+    <string name="near_complete">Near complete</string>
+    <string name="incomplete">Incomplete</string>
+    <string name="timing_insight">Timing insight</string>
+    <string name="avg_late">%1$s: avg %2$d min late</string>
+    <string name="avg_early">%1$s: avg %2$d min early</string>
+    <string name="on_time">%1$s: on time</string>
+    <string name="history">History</string>
+    <string name="scheduled_at_format">%1$s · %2$s</string>
+    <string name="taken_at">Taken %1$s</string>
+    <string name="no_data_yet">No data yet</string>
+    <string name="unknown_medicine">(removed medicine)</string>
+    <string name="prev_month">Previous month</string>
+    <string name="next_month">Next month</string>
+
+    <!-- Settings -->
+    <string name="voice_language">Voice language</string>
+    <string name="bengali">বাংলা (Bengali)</string>
+    <string name="english">English</string>
+    <string name="change_pin">Change PIN</string>
+    <string name="battery_button">Battery optimization exemption</string>
+    <string name="battery_note">Recommended: keeps the operating system from killing reminders on aggressive battery-saver phones.</string>
+
+    <!-- First-run setup -->
+    <string name="setup_title">Caregiver Setup</string>
+    <string name="setup_subtitle">One-time setup. All permissions are granted here so nothing interrupts her later.</string>
+    <string name="setup_pin_label">Caregiver PIN (4 digits)</string>
+    <string name="setup_recovery_label">Recovery word (if you forget the PIN)</string>
+    <string name="setup_recovery_hint">e.g. a word only you would know</string>
+    <string name="grant_overlay">Allow display over other apps</string>
+    <string name="allow_notifications">Allow notifications</string>
+    <string name="allow_exact_alarms">Allow exact alarms</string>
+    <string name="battery_exemption">Disable battery optimization</string>
+    <string name="granted">✓ Granted</string>
+    <string name="not_granted">Not granted yet</string>
+    <string name="finish_setup">Finish setup</string>
+    <string name="setup_incomplete">Overlay permission is required — the reminder screen can\'t work without it.</string>
+</resources>
