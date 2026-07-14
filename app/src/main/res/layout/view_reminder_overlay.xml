@@ -1,84 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!--
+  Root is a full-screen scrim (not a flat opaque background) so the reminder
+  still swallows touch/back — it has to be answered, that's the point of the
+  app — but the phone underneath stays dimly visible instead of being fully
+  hidden by wall-to-wall color. The actual content lives in a centered,
+  wrap-content card, which is what reads as "not blocking the whole screen".
+-->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/overlay_background"
-    android:gravity="center_horizontal"
-    android:orientation="vertical"
-    android:padding="24dp">
+    android:background="@color/scrim"
+    android:clickable="true"
+    android:focusable="true">
 
     <com.google.android.material.card.MaterialCardView
-        android:layout_width="220dp"
-        android:layout_height="220dp"
-        android:layout_marginTop="28dp"
-        app:cardCornerRadius="110dp"
-        app:cardElevation="6dp"
-        app:strokeColor="@color/white"
-        app:strokeWidth="4dp">
-
-        <ImageView
-            android:id="@+id/medicinePhoto"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:contentDescription="@string/medicine_photo_desc"
-            android:scaleType="centerCrop"
-            android:src="@drawable/ic_pill" />
-    </com.google.android.material.card.MaterialCardView>
-
-    <TextView
-        android:id="@+id/medicineName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="24dp"
-        android:gravity="center"
-        android:textColor="@color/text_primary"
-        android:textSize="42sp"
-        android:textStyle="bold" />
-
-    <com.google.android.material.card.MaterialCardView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_gravity="center"
+        android:layout_margin="20dp"
         app:cardBackgroundColor="@color/surface"
-        app:cardCornerRadius="20dp"
-        app:cardElevation="0dp">
+        app:cardCornerRadius="32dp"
+        app:cardElevation="16dp">
 
-        <TextView
-            android:id="@+id/doseText"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingHorizontal="20dp"
-            android:paddingVertical="10dp"
-            android:textColor="@color/text_primary"
-            android:textSize="26sp" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="28dp">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="160dp"
+                android:layout_height="160dp"
+                app:cardCornerRadius="80dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/amber_container"
+                app:strokeWidth="6dp">
+
+                <ImageView
+                    android:id="@+id/medicinePhoto"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/medicine_photo_desc"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/ic_pill" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                android:id="@+id/medicineName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:gravity="center"
+                android:textColor="@color/text_primary"
+                android:textSize="34sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                app:cardBackgroundColor="@color/amber_container"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="0dp">
+
+                <TextView
+                    android:id="@+id/doseText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingHorizontal="18dp"
+                    android:paddingVertical="8dp"
+                    android:textColor="@color/on_amber_container"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <Button
+                android:id="@+id/takenButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:elevation="4dp"
+                android:minHeight="72dp"
+                android:text="@string/i_took_it"
+                android:textColor="@color/white"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/green_taken"
+                app:cornerRadius="20dp" />
+
+            <Button
+                android:id="@+id/snoozeButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:minHeight="60dp"
+                android:text="@string/remind_me_later"
+                android:textColor="@color/on_amber_container"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                app:backgroundTint="@color/amber_container"
+                app:cornerRadius="18dp" />
+        </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
-
-    <Space
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1" />
-
-    <Button
-        android:id="@+id/takenButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="88dp"
-        android:text="@string/i_took_it"
-        android:textSize="28sp"
-        android:textStyle="bold"
-        app:backgroundTint="@color/green_taken"
-        app:cornerRadius="24dp" />
-
-    <Button
-        android:id="@+id/snoozeButton"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:layout_marginBottom="24dp"
-        android:minHeight="64dp"
-        android:text="@string/remind_me_later"
-        android:textSize="22sp"
-        app:backgroundTint="@color/gray_button"
-        app:cornerRadius="20dp" />
-</LinearLayout>
+</FrameLayout>
