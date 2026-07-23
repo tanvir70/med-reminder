@@ -21,10 +21,6 @@ The Gradle wrapper is intentionally not bundled. Easiest path:
 
 CLI alternative: `gradle wrapper --gradle-version 8.7 && ./gradlew assembleDebug`.
 
-> ⚠️ This source was written in an environment without an Android SDK, so it
-> has **not been compiled**. The resource/id cross-references were verified
-> mechanically, but expect the usual handful of first-build fixes.
-
 ## How it works (short version)
 
 - `AlarmScheduler` arms one `setExactAndAllowWhileIdle` alarm per
