@@ -99,3 +99,4 @@ CLI alternative: `gradle wrapper --gradle-version 8.7 && ./gradlew assembleDebug
 9. **Hostile-environment pass:** battery saver on, Do Not Disturb, app swiped
    from recents — reminders must still land (this is where OEM battery
    exemption earns its keep).
+# med-reminder
